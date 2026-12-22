@@ -1,0 +1,29 @@
+name: Build AFCORE Comercios
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate JSON
+        run: |
+          find BP RP -name '*.json' -print0 | xargs -0 -n1 node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" 
+      - name: Package addon
+        run: |
+          mkdir -p dist
+          cd BP && zip -qr ../dist/BP.zip . && cd ..
+          cd RP && zip -qr ../dist/RP.zip . && cd ..
+          cd dist && zip -q AFCORE-Comercios-2.0.0.mcaddon BP.zip RP.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AFCORE-Comercios-2.0.0
+          path: dist/AFCORE-Comercios-2.0.0.mcaddon
+          retention-days: 30

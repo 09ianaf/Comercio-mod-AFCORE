@@ -1,0 +1,15 @@
+{
+  "resource_pack_name": "afcore_comercios",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "afcore_golden_wand": {
+      "textures": "textures/items/golden_wand"
+    },
+    "afcore_coin": {
+      "textures": "textures/items/coin"
+    },
+    "afcore_merchant_egg": {
+      "textures": "textures/items/merchant_egg"
+    }
+  }
+}

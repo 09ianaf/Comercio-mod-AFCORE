@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "AFCORE Comercios Recursos",
+    "description": "Texturas e iconos de AFCORE Comercios.",
+    "uuid": "5a6e2d62-2e10-4f41-9b80-8d1c2a000011",
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5a6e2d62-2e10-4f41-9b80-8d1c2a000012",
+      "version": [
+        2,
+        0,
+        0
+      ]
+    }
+  ]
+}
