@@ -157,10 +157,6 @@ world.afterEvents.playerInteractWithEntity.subscribe(ev=>{
 world.beforeEvents.entityHurt.subscribe(ev=>{
   if(ev.hurtEntity?.hasTag(TAG))ev.cancel=true;
 });
-world.beforeEvents.entityRemove.subscribe?.(ev=>{
-  // El daño normal y las interacciones no eliminan comerciantes; la eliminación administrativa
-  // se realiza únicamente desde el editor con la varita dorada.
-});
 system.runInterval(()=>{
   for(const player of world.getPlayers()){
     if(!isAdmin(player))continue;
