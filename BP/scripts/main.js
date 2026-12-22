@@ -8,7 +8,7 @@ const WAND = "afcore:golden_wand";
 const COIN = "afcore:coin";
 const TAG = "afcore_merchant";
 const ROLES = ["Granjero", "Minero", "Pescador", "Rey", "Herrero", "Mago"];
-const ROLE_EVENTS = ["minecraft:become_farmer", "minecraft:become_miner", "minecraft:become_fisherman", "", "minecraft:become_armorer", ""];
+const ROLE_EVENTS = ["minecraft:become_farmer", "minecraft:become_toolsmith", "minecraft:become_fisherman", "minecraft:become_librarian", "minecraft:become_armorer", "minecraft:become_cleric"];
 
 function isAdmin(player) { return player?.name === ADMIN_NAME; }
 function inv(player) { return player.getComponent("minecraft:inventory")?.container; }
@@ -70,7 +70,7 @@ async function editIdentity(player,entity,data){
     .textField("Nombre visible","Ej. Aldeano del mercado",data.name??"Comerciante")
     .textField("Diálogo","¡Bienvenido! ¿Qué necesitas?",data.dialogue??"¡Bienvenido! ¿Qué necesitas?");
   const r=await form.show(player);if(r.canceled)return;
-  data.role=ROLES[r.formValues[0]];data.name=safeText(r.formValues[1],40)||data.role;data.dialogue=safeText(r.formValues[2],180);
+  data.role=ROLES[r.formValues[0]];try{entity.triggerEvent(ROLE_EVENTS[r.formValues[0]]);}catch{}data.name=safeText(r.formValues[1],40)||data.role;data.dialogue=safeText(r.formValues[2],180);
   entity.nameTag="§6"+data.name+"\n§7"+data.role;
   writeData(entity,data);notify(player,"Identidad y diálogo guardados.");
 }
